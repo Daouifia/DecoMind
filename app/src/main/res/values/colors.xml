@@ -1,14 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Projet : DecoMind
-  Fichier : colors.xml
-  Description : Couleurs de l'application (centralisées)
-  Responsable(s) :
-  - Aouifia Doha
-  - Lahroum Amina
-  - El Guettafi Soukaina
-  - Gamran Nour El Houda
--->
 <resources>
     <color name="primary">#6D4C41</color>
     <color name="primary_dark">#4E342E</color>

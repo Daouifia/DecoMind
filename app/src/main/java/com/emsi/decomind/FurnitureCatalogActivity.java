@@ -27,6 +27,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.emsi.decomind.adapter.FurnitureAdapter;
 import com.emsi.decomind.data.DataStore;
+import com.emsi.decomind.data.DatabaseHelper;
 import com.emsi.decomind.model.Furniture;
 import com.emsi.decomind.model.Project;
 import com.emsi.decomind.model.Room;
@@ -36,6 +37,7 @@ import java.util.Locale;
 
 public class FurnitureCatalogActivity extends AppCompatActivity {
 
+    private DatabaseHelper databaseHelper;
     private Project project;
     private Room room;
     private final ArrayList<Furniture> shown = new ArrayList<>();
@@ -55,6 +57,7 @@ public class FurnitureCatalogActivity extends AppCompatActivity {
                     int quantity = data.getIntExtra("quantity", 1);
                     if (furniture != null && room != null) {
                         DataStore.addSelectedItem(room, furniture, quantity);
+                        databaseHelper.enregistrerMeubles(room);
                         Toast.makeText(this, getString(R.string.item_added, quantity,
                                 furniture.getName(), room.getName()), Toast.LENGTH_SHORT).show();
                         updateRoomInfo();
@@ -67,12 +70,13 @@ public class FurnitureCatalogActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_furniture_catalog);
         DataStore.init(this);
+        databaseHelper = new DatabaseHelper(this);
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        project = DataStore.getProject(getIntent().getIntExtra("project_id", -1));
+        project = databaseHelper.getProjet(getIntent().getIntExtra("project_id", -1));
         if (project != null) {
             room = project.getRoomById(getIntent().getIntExtra("room_id", -1));
         }
@@ -174,5 +178,13 @@ public class FurnitureCatalogActivity extends AppCompatActivity {
     public boolean onSupportNavigateUp() {
         finish();
         return true;
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (databaseHelper != null) {
+            databaseHelper.close();
+        }
+        super.onDestroy();
     }
 }

@@ -1,11 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Projet : DecoMind
-  Fichier : activity_furniture_detail.xml
-  Description : Interface graphique du détail d'un meuble (image, description, prix, quantité)
-  Responsable(s) :
-  - El Guettafi Soukaina
--->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">

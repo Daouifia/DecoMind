@@ -1,10 +1,3 @@
-/*
- * Projet : DecoMind
- * Fichier : SelectedItem.java
- * Description : Modèle : meuble sélectionné pour une pièce, avec sa quantité
- * Responsable(s) :
- * - Gamran Nour El Houda
- */
 
 package com.emsi.decomind.model;
 

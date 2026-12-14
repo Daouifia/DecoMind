@@ -1,10 +1,3 @@
-/*
- * Projet : DecoMind
- * Fichier : FurnitureAdapter.java
- * Description : Adaptateur (ArrayAdapter) affichant un meuble du catalogue avec image, nom, catégorie et prix
- * Responsable(s) :
- * - El Guettafi Soukaina
- */
 
 package com.emsi.decomind.adapter;
 

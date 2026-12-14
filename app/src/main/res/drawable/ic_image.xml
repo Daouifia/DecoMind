@@ -1,11 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Projet : DecoMind
-  Fichier : ic_image.xml
-  Description : Icône image (photo de la pièce par défaut)
-  Responsable(s) :
-  - El Guettafi Soukaina
--->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="48dp"
     android:height="48dp"

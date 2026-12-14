@@ -1,11 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Projet : DecoMind
-  Fichier : activity_main.xml
-  Description : Interface graphique d'accueil : liste des projets
-  Responsable(s) :
-  - Aouifia Doha
--->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"

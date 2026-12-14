@@ -1,14 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Projet : DecoMind
-  Fichier : bg_button.xml
-  Description : Forme arrondie des boutons (ressource shape)
-  Responsable(s) :
-  - Aouifia Doha
-  - Lahroum Amina
-  - El Guettafi Soukaina
-  - Gamran Nour El Houda
--->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <solid android:color="@color/primary" />

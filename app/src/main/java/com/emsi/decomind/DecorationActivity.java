@@ -28,6 +28,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.emsi.decomind.data.DataStore;
+import com.emsi.decomind.data.DatabaseHelper;
 import com.emsi.decomind.model.ColorOption;
 import com.emsi.decomind.model.Palette;
 import com.emsi.decomind.model.Project;
@@ -39,6 +40,7 @@ public class DecorationActivity extends AppCompatActivity {
 
     private static final String STATE_COLORS = "chosen_colors";
 
+    private DatabaseHelper databaseHelper;
     private Room room;
     private RadioGroup rgStyle;
     private LinearLayout llColors;
@@ -51,13 +53,14 @@ public class DecorationActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_decoration);
         DataStore.init(this);
+        databaseHelper = new DatabaseHelper(this);
         setTitle(R.string.title_decoration);
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        Project project = DataStore.getProject(getIntent().getIntExtra("project_id", -1));
+        Project project = databaseHelper.getProjet(getIntent().getIntExtra("project_id", -1));
         if (project != null) {
             room = project.getRoomById(getIntent().getIntExtra("room_id", -1));
         }
@@ -195,6 +198,7 @@ public class DecorationActivity extends AppCompatActivity {
                 room.getColors().add(color);
             }
         }
+        databaseHelper.modifierDecoration(room);
         Toast.makeText(this, R.string.decoration_saved, Toast.LENGTH_SHORT).show();
         finish();
     }
@@ -203,5 +207,13 @@ public class DecorationActivity extends AppCompatActivity {
     public boolean onSupportNavigateUp() {
         finish();
         return true;
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (databaseHelper != null) {
+            databaseHelper.close();
+        }
+        super.onDestroy();
     }
 }

@@ -1,10 +1,3 @@
-/*
- * Projet : DecoMind
- * Fichier : Room.java
- * Description : Modèle : pièce d'un projet (dimensions, photo, style, meubles)
- * Responsable(s) :
- * - Lahroum Amina
- */
 
 package com.emsi.decomind.model;
 

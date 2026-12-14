@@ -1,10 +1,3 @@
-/*
- * Projet : DecoMind
- * Fichier : Palette.java
- * Description : Modèle : palette de couleurs de décoration
- * Responsable(s) :
- * - Gamran Nour El Houda
- */
 
 package com.emsi.decomind.model;
 

@@ -1,14 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Projet : DecoMind
-  Fichier : strings.xml
-  Description : Textes de l'application (centralisés)
-  Responsable(s) :
-  - Aouifia Doha
-  - Lahroum Amina
-  - El Guettafi Soukaina
-  - Gamran Nour El Houda
--->
 <resources>
     <string name="app_name">DecoMind</string>
 

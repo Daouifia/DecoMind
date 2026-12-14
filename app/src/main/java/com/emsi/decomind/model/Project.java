@@ -1,10 +1,3 @@
-/*
- * Projet : DecoMind
- * Fichier : Project.java
- * Description : Modèle : projet de décoration (pièces, budget, rappel)
- * Responsable(s) :
- * - Aouifia Doha
- */
 
 package com.emsi.decomind.model;
 

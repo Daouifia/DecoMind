@@ -1,11 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Projet : DecoMind
-  Fichier : ic_decor.xml
-  Description : Icône miroir (catégorie Décoration)
-  Responsable(s) :
-  - El Guettafi Soukaina
--->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="48dp"
     android:height="48dp"

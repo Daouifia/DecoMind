@@ -1,11 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Projet : DecoMind
-  Fichier : item_furniture.xml
-  Description : Ligne de la liste du catalogue (image, nom, catégorie, prix)
-  Responsable(s) :
-  - El Guettafi Soukaina
--->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"

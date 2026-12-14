@@ -1,10 +1,3 @@
-/*
- * Projet : DecoMind
- * Fichier : ColorOption.java
- * Description : Modèle : une couleur nommée d'une palette
- * Responsable(s) :
- * - Gamran Nour El Houda
- */
 
 package com.emsi.decomind.model;
 

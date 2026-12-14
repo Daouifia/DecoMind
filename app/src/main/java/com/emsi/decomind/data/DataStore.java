@@ -1,7 +1,7 @@
 /*
  * Projet : DecoMind
  * Fichier : DataStore.java
- * Description : Données fictives du projet (projets, catalogue, palettes) et méthodes utilitaires
+ * Description : Données de référence (catalogue, palettes de couleurs) et méthodes utilitaires
  * Responsable(s) :
  * - Aouifia Doha
  * - Lahroum Amina
@@ -17,7 +17,6 @@ import com.emsi.decomind.R;
 import com.emsi.decomind.model.ColorOption;
 import com.emsi.decomind.model.Furniture;
 import com.emsi.decomind.model.Palette;
-import com.emsi.decomind.model.Project;
 import com.emsi.decomind.model.Room;
 import com.emsi.decomind.model.SelectedItem;
 
@@ -26,12 +25,9 @@ import java.util.Locale;
 
 public class DataStore {
 
-    public static final ArrayList<Project> projects = new ArrayList<>();
     public static final ArrayList<Furniture> catalog = new ArrayList<>();
     public static final ArrayList<Palette> palettes = new ArrayList<>();
 
-    private static int nextProjectId = 1;
-    private static int nextRoomId = 1;
     private static boolean initialized = false;
 
     public static void init(Context context) {
@@ -94,49 +90,6 @@ public class DataStore {
         orient.getColors().add(new ColorOption(context.getString(R.string.color_majorelle), context.getColor(R.color.c_majorelle)));
         orient.getColors().add(new ColorOption(context.getString(R.string.color_ivory), context.getColor(R.color.c_ivory)));
         palettes.add(orient);
-
-        // ----- Projets fictifs -----
-        Project casa = new Project(newProjectId(), "Appartement Casablanca",
-                "Rénovation complète de l'appartement familial", 30000);
-        Room salon = new Room(newRoomId(), "Salon", "Salon principal", 5.0, 4.0, 2.7);
-        salon.setStyle(context.getString(R.string.style_modern));
-        salon.getColors().add(earth.getColors().get(0));
-        salon.getColors().add(earth.getColors().get(1));
-        addSelectedItem(salon, getFurniture(1), 1);
-        addSelectedItem(salon, getFurniture(3), 1);
-        addSelectedItem(salon, getFurniture(7), 2);
-        casa.getRooms().add(salon);
-        Room chambre = new Room(newRoomId(), "Chambre", "Chambre parentale", 4.0, 3.5, 2.6);
-        chambre.setStyle(context.getString(R.string.style_minimalist));
-        chambre.getColors().add(nordic.getColors().get(2));
-        addSelectedItem(chambre, getFurniture(12), 1);
-        addSelectedItem(chambre, getFurniture(8), 1);
-        casa.getRooms().add(chambre);
-        projects.add(casa);
-
-        Project villa = new Project(newProjectId(), "Villa Marrakech",
-                "Décoration de la villa de vacances", 12000);
-        Room cuisine = new Room(newRoomId(), "Cuisine", "Cuisine ouverte", 3.5, 3.0, 2.7);
-        addSelectedItem(cuisine, getFurniture(5), 4);
-        villa.getRooms().add(cuisine);
-        projects.add(villa);
-    }
-
-    public static int newProjectId() {
-        return nextProjectId++;
-    }
-
-    public static int newRoomId() {
-        return nextRoomId++;
-    }
-
-    public static Project getProject(int id) {
-        for (Project p : projects) {
-            if (p.getId() == id) {
-                return p;
-            }
-        }
-        return null;
     }
 
     public static Furniture getFurniture(int id) {

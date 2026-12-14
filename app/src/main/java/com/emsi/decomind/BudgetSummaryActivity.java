@@ -25,6 +25,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.emsi.decomind.data.DataStore;
+import com.emsi.decomind.data.DatabaseHelper;
 import com.emsi.decomind.model.Project;
 import com.emsi.decomind.model.Room;
 import com.emsi.decomind.model.SelectedItem;
@@ -46,6 +47,7 @@ public class BudgetSummaryActivity extends AppCompatActivity {
 
     private static final String STATE_SELECTED = "selected_pos";
 
+    private DatabaseHelper databaseHelper;
     private Project project;
     private final ArrayList<BudgetLine> lines = new ArrayList<>();
     private ArrayAdapter<BudgetLine> adapter;
@@ -61,14 +63,14 @@ public class BudgetSummaryActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_budget_summary);
-        DataStore.init(this);
+        databaseHelper = new DatabaseHelper(this);
         setTitle(R.string.title_budget);
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        project = DataStore.getProject(getIntent().getIntExtra("project_id", -1));
+        project = databaseHelper.getProjet(getIntent().getIntExtra("project_id", -1));
         if (project == null) {
             finish();
             return;
@@ -117,6 +119,7 @@ public class BudgetSummaryActivity extends AppCompatActivity {
             BudgetLine line = selectedLine();
             if (line != null) {
                 line.item.setQuantity(line.item.getQuantity() + 1);
+                databaseHelper.enregistrerMeubles(line.room);
                 refresh(true);
             }
         });
@@ -125,6 +128,7 @@ public class BudgetSummaryActivity extends AppCompatActivity {
             BudgetLine line = selectedLine();
             if (line != null && line.item.getQuantity() > 1) {
                 line.item.setQuantity(line.item.getQuantity() - 1);
+                databaseHelper.enregistrerMeubles(line.room);
                 refresh(true);
             }
         });
@@ -133,6 +137,7 @@ public class BudgetSummaryActivity extends AppCompatActivity {
             BudgetLine line = selectedLine();
             if (line != null) {
                 line.room.getItems().remove(line.item);
+                databaseHelper.enregistrerMeubles(line.room);
                 selectedPos = -1;
                 listLines.clearChoices();
                 refresh(false);
@@ -174,6 +179,11 @@ public class BudgetSummaryActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         if (project != null) {
+            // Recharge le projet : les meubles ont pu être modifiés depuis le catalogue
+            Project fresh = databaseHelper.getProjet(project.getId());
+            if (fresh != null) {
+                project = fresh;
+            }
             refresh(false);
         }
     }
@@ -238,6 +248,7 @@ public class BudgetSummaryActivity extends AppCompatActivity {
                 throw new NumberFormatException();
             }
             project.setBudget(value);
+            databaseHelper.modifierBudget(project.getId(), value);
             etBudget.setText("");
             refresh(true);
             Toast.makeText(this, R.string.budget_updated, Toast.LENGTH_SHORT).show();
@@ -294,5 +305,13 @@ public class BudgetSummaryActivity extends AppCompatActivity {
     public boolean onSupportNavigateUp() {
         finish();
         return true;
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (databaseHelper != null) {
+            databaseHelper.close();
+        }
+        super.onDestroy();
     }
 }

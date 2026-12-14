@@ -25,6 +25,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.emsi.decomind.data.DataStore;
+import com.emsi.decomind.data.DatabaseHelper;
 import com.emsi.decomind.model.Project;
 import com.emsi.decomind.model.Room;
 
@@ -32,6 +33,7 @@ public class RoomFormActivity extends AppCompatActivity {
 
     private static final String STATE_PHOTO = "photo_uri";
 
+    private DatabaseHelper databaseHelper;
     private Project project;
     private Room room;
     private boolean editMode = false;
@@ -57,13 +59,13 @@ public class RoomFormActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_room_form);
-        DataStore.init(this);
+        databaseHelper = new DatabaseHelper(this);
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        project = DataStore.getProject(getIntent().getIntExtra("project_id", -1));
+        project = databaseHelper.getProjet(getIntent().getIntExtra("project_id", -1));
         if (project == null) {
             finish();
             return;
@@ -150,7 +152,12 @@ public class RoomFormActivity extends AppCompatActivity {
         if (photoUri == null || photoUri.isEmpty()) {
             ivPhoto.setImageResource(R.drawable.ic_image);
         } else {
-            ivPhoto.setImageURI(Uri.parse(photoUri));
+            try {
+                ivPhoto.setImageURI(Uri.parse(photoUri));
+            } catch (SecurityException e) {
+                // Après un redémarrage de l'appli, l'accès temporaire à la photo peut avoir expiré
+                ivPhoto.setImageResource(R.drawable.ic_image);
+            }
         }
     }
 
@@ -191,10 +198,11 @@ public class RoomFormActivity extends AppCompatActivity {
             room.setWidth(width);
             room.setHeight(height);
             room.setPhotoUri(photoUri);
+            databaseHelper.modifierPiece(room);
         } else {
-            Room newRoom = new Room(DataStore.newRoomId(), type, name, length, width, height);
+            Room newRoom = new Room(0, type, name, length, width, height);
             newRoom.setPhotoUri(photoUri);
-            project.getRooms().add(newRoom);
+            databaseHelper.ajouterPiece(project.getId(), newRoom);
         }
         Toast.makeText(this, R.string.room_saved, Toast.LENGTH_SHORT).show();
         finish();
@@ -204,5 +212,13 @@ public class RoomFormActivity extends AppCompatActivity {
     public boolean onSupportNavigateUp() {
         finish();
         return true;
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (databaseHelper != null) {
+            databaseHelper.close();
+        }
+        super.onDestroy();
     }
 }

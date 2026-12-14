@@ -15,13 +15,14 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.emsi.decomind.data.DataStore;
+import com.emsi.decomind.data.DatabaseHelper;
 import com.emsi.decomind.model.Project;
 
 public class ProjectFormActivity extends AppCompatActivity {
 
     private EditText etName;
     private EditText etDescription;
+    private DatabaseHelper databaseHelper;
     private Project project;
     private boolean editMode = false;
 
@@ -29,7 +30,7 @@ public class ProjectFormActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_project_form);
-        DataStore.init(this);
+        databaseHelper = new DatabaseHelper(this);
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -45,7 +46,7 @@ public class ProjectFormActivity extends AppCompatActivity {
         editMode = "edit".equals(mode);
 
         if (editMode) {
-            project = DataStore.getProject(getIntent().getIntExtra("project_id", -1));
+            project = databaseHelper.getProjet(getIntent().getIntExtra("project_id", -1));
             if (project == null) {
                 finish();
                 return;
@@ -69,10 +70,9 @@ public class ProjectFormActivity extends AppCompatActivity {
             return;
         }
         if (editMode) {
-            project.setName(name);
-            project.setDescription(description);
+            databaseHelper.modifierProjet(project.getId(), name, description);
         } else {
-            DataStore.projects.add(new Project(DataStore.newProjectId(), name, description, 0));
+            databaseHelper.ajouterProjet(name, description, 0);
         }
         Toast.makeText(this, R.string.project_saved, Toast.LENGTH_SHORT).show();
         finish();
@@ -82,5 +82,13 @@ public class ProjectFormActivity extends AppCompatActivity {
     public boolean onSupportNavigateUp() {
         finish();
         return true;
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (databaseHelper != null) {
+            databaseHelper.close();
+        }
+        super.onDestroy();
     }
 }

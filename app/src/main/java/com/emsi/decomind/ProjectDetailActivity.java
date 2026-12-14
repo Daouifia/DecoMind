@@ -15,11 +15,9 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
+import android.widget.SimpleCursorAdapter;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -28,6 +26,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.emsi.decomind.data.DataStore;
+import com.emsi.decomind.data.DatabaseHelper;
 import com.emsi.decomind.model.Project;
 import com.emsi.decomind.model.Room;
 
@@ -40,8 +39,10 @@ public class ProjectDetailActivity extends AppCompatActivity {
     private static final String TAG = "DecoMind-Cycle";
     private static final String STATE_SELECTED = "selected_pos";
 
+    private DatabaseHelper databaseHelper;
     private Project project;
-    private ArrayAdapter<Room> adapter;
+    private int projectId;
+    private SimpleCursorAdapter adapter;
     private ListView listRooms;
     private TextView tvDescription;
     private TextView tvReminder;
@@ -53,16 +54,16 @@ public class ProjectDetailActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         Log.d(TAG, "ProjectDetailActivity : onCreate");
         setContentView(R.layout.activity_project_detail);
-        DataStore.init(this);
+        databaseHelper = new DatabaseHelper(this);
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
         // Données transmises par MainActivity
-        int projectId = getIntent().getIntExtra("project_id", -1);
+        projectId = getIntent().getIntExtra("project_id", -1);
         String projectName = getIntent().getStringExtra("project_name");
-        project = DataStore.getProject(projectId);
+        project = databaseHelper.getProjet(projectId);
         if (project == null) {
             finish();
             return;
@@ -86,20 +87,23 @@ public class ProjectDetailActivity extends AppCompatActivity {
         Button btnDecoration = findViewById(R.id.btn_decoration);
         Button btnBudget = findViewById(R.id.btn_budget);
 
-        adapter = new ArrayAdapter<Room>(this, android.R.layout.simple_list_item_single_choice,
-                project.getRooms()) {
-            @NonNull
-            @Override
-            public View getView(int position, View convertView, @NonNull ViewGroup parent) {
-                View view = super.getView(position, convertView, parent);
-                Room room = getItem(position);
-                if (room != null) {
-                    ((TextView) view).setText(ProjectDetailActivity.this.getString(R.string.room_line,
-                            room.getName(), room.getType(), DataStore.formatNumber(room.getArea())));
-                }
-                return view;
+        String[] from = {"nom"};
+        int[] to = {android.R.id.text1};
+        adapter = new SimpleCursorAdapter(this, android.R.layout.simple_list_item_single_choice,
+                databaseHelper.afficherPieces(projectId), from, to, 0);
+        // Texte d'une ligne : "Nom - Type - surface m²" (défini dans strings.xml)
+        adapter.setViewBinder((view, cursor, columnIndex) -> {
+            if (view.getId() == android.R.id.text1) {
+                double area = cursor.getDouble(cursor.getColumnIndexOrThrow("longueur"))
+                        * cursor.getDouble(cursor.getColumnIndexOrThrow("largeur"));
+                ((TextView) view).setText(getString(R.string.room_line,
+                        cursor.getString(cursor.getColumnIndexOrThrow("nom")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("type")),
+                        DataStore.formatNumber(area)));
+                return true;
             }
-        };
+            return false;
+        });
         listRooms.setAdapter(adapter);
         listRooms.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
         listRooms.setOnItemClickListener((parent, view, position, id) -> {
@@ -168,6 +172,14 @@ public class ProjectDetailActivity extends AppCompatActivity {
     }
 
     private void refresh() {
+        // Recharge le projet et la liste des pièces depuis la base SQLite
+        Project fresh = databaseHelper.getProjet(projectId);
+        if (fresh == null) {
+            finish();
+            return;
+        }
+        project = fresh;
+        adapter.changeCursor(databaseHelper.afficherPieces(projectId));
         setTitle(project.getName());
         tvDescription.setText(project.getDescription());
         if (project.getReminder().isEmpty()) {
@@ -179,7 +191,6 @@ public class ProjectDetailActivity extends AppCompatActivity {
             selectedPos = -1;
             listRooms.clearChoices();
         }
-        adapter.notifyDataSetChanged();
         if (selectedPos >= 0) {
             listRooms.setItemChecked(selectedPos, true);
         }
@@ -210,7 +221,7 @@ public class ProjectDetailActivity extends AppCompatActivity {
                 .setTitle(R.string.delete_room_title)
                 .setMessage(getString(R.string.delete_room_message, room.getName()))
                 .setPositiveButton(R.string.yes, (dialog, which) -> {
-                    project.getRooms().remove(room);
+                    databaseHelper.supprimerPiece(room.getId());
                     selectedPos = -1;
                     listRooms.clearChoices();
                     refresh();
@@ -225,7 +236,7 @@ public class ProjectDetailActivity extends AppCompatActivity {
                 .setTitle(R.string.delete_project_title)
                 .setMessage(getString(R.string.delete_project_message, project.getName()))
                 .setPositiveButton(R.string.yes, (dialog, which) -> {
-                    DataStore.projects.remove(project);
+                    databaseHelper.supprimerProjet(project.getId());
                     Toast.makeText(this, R.string.project_deleted, Toast.LENGTH_SHORT).show();
                     finish();
                 })
@@ -238,8 +249,9 @@ public class ProjectDetailActivity extends AppCompatActivity {
         Calendar c = Calendar.getInstance();
         new DatePickerDialog(this, (dateView, year, month, day) ->
                 new TimePickerDialog(this, (timeView, hour, minute) -> {
-                    project.setReminder(String.format(Locale.FRANCE, "%02d/%02d/%d %02d:%02d",
-                            day, month + 1, year, hour, minute));
+                    databaseHelper.modifierRappel(project.getId(),
+                            String.format(Locale.FRANCE, "%02d/%02d/%d %02d:%02d",
+                                    day, month + 1, year, hour, minute));
                     refresh();
                     Toast.makeText(this, R.string.reminder_saved, Toast.LENGTH_SHORT).show();
                 }, c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), true).show(),
@@ -316,5 +328,11 @@ public class ProjectDetailActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         Log.d(TAG, "ProjectDetailActivity : onDestroy");
+        if (adapter != null) {
+            adapter.changeCursor(null);
+        }
+        if (databaseHelper != null) {
+            databaseHelper.close();
+        }
     }
 }

@@ -1,10 +1,3 @@
-/*
- * Projet : DecoMind
- * Fichier : Furniture.java
- * Description : Modèle : meuble ou accessoire du catalogue
- * Responsable(s) :
- * - El Guettafi Soukaina
- */
 
 package com.emsi.decomind.model;
 
