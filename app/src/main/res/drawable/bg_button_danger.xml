@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet : DecoMind | Fichier : bg_button_danger.xml | Description : fond interactif de bouton -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/action_ripple">
+    <item>
+        <selector>
+            <item android:state_enabled="false">
+                <shape><solid android:color="@color/action_disabled" />
+                    <corners android:radius="@dimen/corner_radius" /></shape>
+            </item>
+            <item>
+                <shape><solid android:color="@color/action_danger" />
+                    <corners android:radius="@dimen/corner_radius" /></shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

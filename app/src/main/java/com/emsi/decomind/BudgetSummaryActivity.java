@@ -21,7 +21,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.emsi.decomind.data.DataStore;
@@ -32,7 +31,7 @@ import com.emsi.decomind.model.SelectedItem;
 
 import java.util.ArrayList;
 
-public class BudgetSummaryActivity extends AppCompatActivity {
+public class BudgetSummaryActivity extends DecoActivity {
 
     // Une ligne de la liste : un meuble sélectionné dans une pièce
     private static class BudgetLine {

@@ -13,6 +13,7 @@ import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.Button;
@@ -23,7 +24,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.emsi.decomind.data.DataStore;
 import com.emsi.decomind.data.DatabaseHelper;
@@ -33,7 +33,7 @@ import com.emsi.decomind.model.Room;
 import java.util.Calendar;
 import java.util.Locale;
 
-public class ProjectDetailActivity extends AppCompatActivity {
+public class ProjectDetailActivity extends DecoActivity {
 
     // Étiquette à filtrer dans Logcat pour suivre le cycle de vie
     private static final String TAG = "DecoMind-Cycle";
@@ -44,6 +44,10 @@ public class ProjectDetailActivity extends AppCompatActivity {
     private int projectId;
     private SimpleCursorAdapter adapter;
     private ListView listRooms;
+    private Button btnEditRoom;
+    private Button btnDeleteRoom;
+    private Button btnFurniture;
+    private Button btnDecoration;
     private TextView tvDescription;
     private TextView tvReminder;
     private TextView tvRoomInfo;
@@ -81,10 +85,10 @@ public class ProjectDetailActivity extends AppCompatActivity {
         tvRoomInfo = findViewById(R.id.tv_room_info);
         listRooms = findViewById(R.id.list_rooms);
         Button btnAddRoom = findViewById(R.id.btn_add_room);
-        Button btnEditRoom = findViewById(R.id.btn_edit_room);
-        Button btnDeleteRoom = findViewById(R.id.btn_delete_room);
-        Button btnFurniture = findViewById(R.id.btn_furniture);
-        Button btnDecoration = findViewById(R.id.btn_decoration);
+        btnEditRoom = findViewById(R.id.btn_edit_room);
+        btnDeleteRoom = findViewById(R.id.btn_delete_room);
+        btnFurniture = findViewById(R.id.btn_furniture);
+        btnDecoration = findViewById(R.id.btn_decoration);
         Button btnBudget = findViewById(R.id.btn_budget);
 
         String[] from = {"nom"};
@@ -182,6 +186,7 @@ public class ProjectDetailActivity extends AppCompatActivity {
         adapter.changeCursor(databaseHelper.afficherPieces(projectId));
         setTitle(project.getName());
         tvDescription.setText(project.getDescription());
+        tvDescription.setVisibility(project.getDescription().isEmpty() ? View.GONE : View.VISIBLE);
         if (project.getReminder().isEmpty()) {
             tvReminder.setText(R.string.no_reminder);
         } else {
@@ -198,7 +203,12 @@ public class ProjectDetailActivity extends AppCompatActivity {
     }
 
     private void showRoomInfo() {
-        if (selectedPos < 0 || selectedPos >= project.getRooms().size()) {
+        boolean hasSelection = selectedPos >= 0 && selectedPos < project.getRooms().size();
+        btnEditRoom.setEnabled(hasSelection);
+        btnDeleteRoom.setEnabled(hasSelection);
+        btnFurniture.setEnabled(hasSelection);
+        btnDecoration.setEnabled(hasSelection);
+        if (!hasSelection) {
             tvRoomInfo.setText(R.string.select_room_hint);
             return;
         }

@@ -23,7 +23,6 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.emsi.decomind.adapter.FurnitureAdapter;
 import com.emsi.decomind.data.DataStore;
@@ -35,7 +34,7 @@ import com.emsi.decomind.model.Room;
 import java.util.ArrayList;
 import java.util.Locale;
 
-public class FurnitureCatalogActivity extends AppCompatActivity {
+public class FurnitureCatalogActivity extends DecoActivity {
 
     private DatabaseHelper databaseHelper;
     private Project project;

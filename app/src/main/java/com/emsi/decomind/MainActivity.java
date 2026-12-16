@@ -23,12 +23,11 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.emsi.decomind.data.DataStore;
 import com.emsi.decomind.data.DatabaseHelper;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends DecoActivity {
 
     private static final String STATE_TRI = "tri";
 
@@ -113,7 +112,9 @@ public class MainActivity extends AppCompatActivity {
         popup.getMenuInflater().inflate(R.menu.menu_sort, popup.getMenu());
         popup.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
-            if (id == R.id.sort_name) {
+            if (id == R.id.sort_recent) {
+                tri = DatabaseHelper.TRI_RECENT;
+            } else if (id == R.id.sort_name) {
                 tri = DatabaseHelper.TRI_NOM;
             } else if (id == R.id.sort_budget) {
                 tri = DatabaseHelper.TRI_BUDGET;

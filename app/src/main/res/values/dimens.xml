@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet : DecoMind | Fichier : dimens.xml | Description : dimensions communes de l’interface -->
+<resources>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="section_spacing">16dp</dimen>
+    <dimen name="card_padding">12dp</dimen>
+    <dimen name="action_gap">4dp</dimen>
+    <dimen name="action_height">48dp</dimen>
+    <dimen name="corner_radius">12dp</dimen>
+</resources>

@@ -28,4 +28,11 @@
     <color name="c_spice_red">#B5412F</color>
     <color name="c_majorelle">#2E4DA7</color>
     <color name="c_ivory">#FFF8E7</color>
+    <color name="action_primary">#744636</color>
+    <color name="action_secondary">#ECE4DB</color>
+    <color name="action_danger">#F9E7E4</color>
+    <color name="action_disabled">#EAE4DF</color>
+    <color name="text_disabled">#71645E</color>
+    <color name="action_ripple">#306D4C41</color>
+    <color name="action_ripple_on_primary">#40FFFFFF</color>
 </resources>

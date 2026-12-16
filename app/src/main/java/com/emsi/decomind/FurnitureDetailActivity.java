@@ -18,14 +18,13 @@ import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.emsi.decomind.data.DataStore;
 import com.emsi.decomind.model.Furniture;
 
 import java.util.ArrayList;
 
-public class FurnitureDetailActivity extends AppCompatActivity {
+public class FurnitureDetailActivity extends DecoActivity {
 
     private Furniture furniture;
     private Spinner spQuantity;

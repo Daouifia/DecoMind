@@ -90,7 +90,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         } else if (tri == TRI_BUDGET) {
             ordre = "budget ASC";
         } else {
-            ordre = "id ASC";
+            ordre = "id DESC";
         }
         SQLiteDatabase db = getReadableDatabase();
         return db.rawQuery("SELECT id AS _id, nom, description, budget, rappel, " +

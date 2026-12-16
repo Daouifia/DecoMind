@@ -20,6 +20,7 @@
     <string name="menu_new_project">Nouveau projet</string>
     <string name="menu_refresh">Actualiser</string>
     <string name="menu_about">À propos</string>
+    <string name="sort_recent">Plus récents</string>
     <string name="sort_name">Par nom</string>
     <string name="sort_budget">Par budget</string>
     <string name="list_refreshed">Liste actualisée</string>
@@ -44,14 +45,14 @@
     <string name="label_rooms">Pièces du projet</string>
     <string name="select_room_hint">Sélectionnez une pièce dans la liste pour afficher ses informations.</string>
     <string name="select_room_first">Sélectionnez d\'abord une pièce</string>
-    <string name="no_reminder">Aucun rappel programmé</string>
+    <string name="no_reminder">Aucun rappel enregistré</string>
     <string name="reminder_label">Rappel : %1$s</string>
-    <string name="reminder_saved">Rappel programmé</string>
+    <string name="reminder_saved">Rappel enregistré</string>
     <string name="btn_add_room">Ajouter une pièce</string>
     <string name="btn_edit_room">Modifier</string>
     <string name="btn_delete_room">Supprimer</string>
-    <string name="btn_furniture">Consulter les meubles</string>
-    <string name="btn_decoration">Personnaliser la décoration</string>
+    <string name="btn_furniture">Catalogue</string>
+    <string name="btn_decoration">Décoration</string>
     <string name="btn_budget">Voir le budget</string>
     <string name="room_line">%1$s - %2$s - %3$s m²</string>
     <string name="room_info">Type : %1$s\nDimensions : %2$s x %3$s x %4$s m\nSuperficie : %5$s m²\nStyle : %6$s\nCouleurs : %7$s\nMeubles sélectionnés : %8$d</string>
@@ -60,7 +61,7 @@
     <string name="room_deleted">Pièce supprimée</string>
     <string name="menu_edit_project">Modifier le projet</string>
     <string name="menu_delete_project">Supprimer le projet</string>
-    <string name="menu_set_reminder">Programmer un rappel</string>
+    <string name="menu_set_reminder">Choisir la date du rappel</string>
 
     <!-- Formulaire pièce -->
     <string name="title_room_form">Pièce</string>
@@ -94,7 +95,7 @@
     <string name="btn_add_to_room">Ajouter à ma pièce</string>
 
     <!-- Décoration -->
-    <string name="title_decoration">Personnaliser la décoration</string>
+    <string name="title_decoration">Décoration</string>
     <string name="decoration_room">Pièce : %1$s</string>
     <string name="label_style">Style de décoration</string>
     <string name="style_modern">Moderne</string>

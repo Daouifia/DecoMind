@@ -7,7 +7,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="@dimen/screen_padding">
 
         <TextView
             android:id="@+id/tv_budget"
@@ -71,7 +71,7 @@
 
             <Button
                 android:id="@+id/btn_minus"
-                style="@style/DecoButton"
+                style="@style/DecoButton.Secondary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -79,7 +79,7 @@
 
             <Button
                 android:id="@+id/btn_plus"
-                style="@style/DecoButton"
+                style="@style/DecoButton.Secondary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -87,7 +87,7 @@
 
             <Button
                 android:id="@+id/btn_remove"
-                style="@style/DecoButton"
+                style="@style/DecoButton.Danger"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="2"
@@ -114,7 +114,7 @@
 
             <Button
                 android:id="@+id/btn_edit_furniture"
-                style="@style/DecoButton"
+                style="@style/DecoButton.Secondary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -122,7 +122,7 @@
 
             <Button
                 android:id="@+id/btn_share"
-                style="@style/DecoButton"
+                style="@style/DecoButton.Secondary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -131,7 +131,7 @@
 
         <Button
             android:id="@+id/btn_back_project"
-            style="@style/DecoButton"
+            style="@style/DecoButton.Secondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/btn_back_project" />

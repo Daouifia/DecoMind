@@ -24,7 +24,6 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.emsi.decomind.data.DataStore;
@@ -36,7 +35,7 @@ import com.emsi.decomind.model.Room;
 
 import java.util.ArrayList;
 
-public class DecorationActivity extends AppCompatActivity {
+public class DecorationActivity extends DecoActivity {
 
     private static final String STATE_COLORS = "chosen_colors";
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet : DecoMind | Fichier : action_text_danger.xml | Description : couleur du texte des actions -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:color="@color/text_disabled" />
+    <item android:color="@color/error_red" />
+</selector>

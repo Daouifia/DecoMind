@@ -7,7 +7,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="@dimen/screen_padding">
 
         <TextView
             android:id="@+id/tv_room"
@@ -105,7 +105,7 @@
 
             <Button
                 android:id="@+id/btn_cancel"
-                style="@style/DecoButton"
+                style="@style/DecoButton.Secondary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"

@@ -13,12 +13,11 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.emsi.decomind.data.DatabaseHelper;
 import com.emsi.decomind.model.Project;
 
-public class ProjectFormActivity extends AppCompatActivity {
+public class ProjectFormActivity extends DecoActivity {
 
     private EditText etName;
     private EditText etDescription;

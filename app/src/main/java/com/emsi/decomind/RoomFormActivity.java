@@ -22,14 +22,13 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.emsi.decomind.data.DataStore;
 import com.emsi.decomind.data.DatabaseHelper;
 import com.emsi.decomind.model.Project;
 import com.emsi.decomind.model.Room;
 
-public class RoomFormActivity extends AppCompatActivity {
+public class RoomFormActivity extends DecoActivity {
 
     private static final String STATE_PHOTO = "photo_uri";
 
