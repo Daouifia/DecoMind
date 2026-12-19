@@ -8,10 +8,12 @@
 
 package com.emsi.decomind;
 
+import android.Manifest;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Build;
 import android.util.Log;
 import android.view.View;
 import android.view.Menu;
@@ -23,6 +25,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 
 import com.emsi.decomind.data.DataStore;
@@ -52,6 +56,16 @@ public class ProjectDetailActivity extends DecoActivity {
     private TextView tvReminder;
     private TextView tvRoomInfo;
     private int selectedPos = -1;
+
+    private final ActivityResultLauncher<String> notificationPermission = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted && project != null && ReminderReceiver.canNotify(this)) {
+                    ReminderReceiver.schedule(this, project.getId(), project.getReminder());
+                    Toast.makeText(this, R.string.reminder_scheduled, Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(this, R.string.reminder_permission_denied, Toast.LENGTH_LONG).show();
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -254,18 +268,37 @@ public class ProjectDetailActivity extends DecoActivity {
                 .show();
     }
 
-    // Rappel : choix de la date (DatePickerDialog) puis de l'heure (TimePickerDialog)
+    // Rappel : choix de la date et de l'heure, sauvegarde et déclenchement de l'alarme.
     private void pickReminder() {
-        Calendar c = Calendar.getInstance();
-        new DatePickerDialog(this, (dateView, year, month, day) ->
+        Calendar now = Calendar.getInstance();
+        DatePickerDialog picker = new DatePickerDialog(this, (dateView, year, month, day) ->
                 new TimePickerDialog(this, (timeView, hour, minute) -> {
-                    databaseHelper.modifierRappel(project.getId(),
-                            String.format(Locale.FRANCE, "%02d/%02d/%d %02d:%02d",
-                                    day, month + 1, year, hour, minute));
+                    Calendar selected = Calendar.getInstance();
+                    selected.clear();
+                    selected.set(year, month, day, hour, minute);
+                    if (selected.getTimeInMillis() <= System.currentTimeMillis()) {
+                        Toast.makeText(this, R.string.reminder_future, Toast.LENGTH_LONG).show();
+                        return;
+                    }
+                    String date = String.format(Locale.FRANCE, "%02d/%02d/%d %02d:%02d",
+                            day, month + 1, year, hour, minute);
+                    ReminderReceiver.cancel(this, project.getId());
+                    databaseHelper.modifierRappel(project.getId(), date);
                     refresh();
-                    Toast.makeText(this, R.string.reminder_saved, Toast.LENGTH_SHORT).show();
-                }, c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), true).show(),
-                c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show();
+                    ReminderReceiver.createChannel(this);
+                    if (ReminderReceiver.canNotify(this)) {
+                        ReminderReceiver.schedule(this, project.getId(), date);
+                        Toast.makeText(this, R.string.reminder_scheduled, Toast.LENGTH_SHORT).show();
+                    } else if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(
+                            Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                        notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+                    } else {
+                        Toast.makeText(this, R.string.reminder_permission_denied, Toast.LENGTH_LONG).show();
+                    }
+                }, now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE), true).show(),
+                now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH));
+        picker.getDatePicker().setMinDate(now.getTimeInMillis());
+        picker.show();
     }
 
     @Override
@@ -285,6 +318,12 @@ public class ProjectDetailActivity extends DecoActivity {
             return true;
         } else if (id == R.id.action_set_reminder) {
             pickReminder();
+            return true;
+        } else if (id == R.id.action_cancel_reminder) {
+            ReminderReceiver.cancel(this, project.getId());
+            databaseHelper.modifierRappel(project.getId(), "");
+            refresh();
+            Toast.makeText(this, R.string.reminder_cancelled, Toast.LENGTH_SHORT).show();
             return true;
         } else if (id == R.id.action_delete_project) {
             confirmDeleteProject();

@@ -140,6 +140,16 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return db.update("projet", values, "id = ?", new String[]{String.valueOf(id)});
     }
 
+    public Cursor afficherRappels() {
+        return getReadableDatabase().rawQuery(
+                "SELECT id, nom, rappel FROM projet WHERE rappel IS NOT NULL AND rappel != ''", null);
+    }
+
+    public Cursor lireRappel(int id) {
+        return getReadableDatabase().rawQuery("SELECT nom, rappel FROM projet WHERE id = ?",
+                new String[]{String.valueOf(id)});
+    }
+
     // Supprime le projet, ses pièces et leurs meubles (dans une seule transaction)
     public int supprimerProjet(long id) {
         SQLiteDatabase db = getWritableDatabase();
@@ -155,6 +165,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         } finally {
             db.endTransaction();
         }
+        if (resultat > 0) com.emsi.decomind.ReminderReceiver.cancel(appContext, (int) id);
         return resultat;
     }
 

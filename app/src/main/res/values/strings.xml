@@ -61,7 +61,20 @@
     <string name="room_deleted">Pièce supprimée</string>
     <string name="menu_edit_project">Modifier le projet</string>
     <string name="menu_delete_project">Supprimer le projet</string>
-    <string name="menu_set_reminder">Choisir la date du rappel</string>
+    <string name="menu_set_reminder">Programmer un rappel</string>
+    <string name="menu_cancel_reminder">Annuler le rappel</string>
+    <string name="reminder_channel">Rappels décoration</string>
+    <string name="reminder_notification_title">Rappel DecoMind</string>
+    <string name="reminder_notification_text">Il est temps de consulter le projet %1$s.</string>
+    <string name="reminder_future">Choisissez une date et une heure dans le futur.</string>
+    <string name="reminder_scheduled">Rappel programmé. Android peut différer la notification.</string>
+    <string name="reminder_cancelled">Rappel annulé</string>
+    <string name="reminder_permission_denied">Date enregistrée, mais les notifications sont désactivées.</string>
+    <string name="online_button">Charger le catalogue en ligne</string>
+    <string name="online_demo">Catalogue de démonstration DummyJSON · prix estimés à 10 DH/USD.</string>
+    <string name="online_loading">Chargement du catalogue en cours…</string>
+    <string name="online_success">%1$d produits reçus · catalogue conservé hors connexion.</string>
+    <string name="online_error">Chargement impossible. Vérifiez la connexion et réessayez. Le catalogue local reste disponible.</string>
 
     <!-- Formulaire pièce -->
     <string name="title_room_form">Pièce</string>
@@ -175,6 +188,7 @@
         <item>Luminaires</item>
         <item>Décoration</item>
         <item>Rangement</item>
+        <item>Mobilier</item>
     </string-array>
 
     <string-array name="price_filter">

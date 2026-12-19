@@ -62,6 +62,8 @@ public class DataStore {
         catalog.add(new Furniture(12, "Commode 4 tiroirs", "Rangement", 3200,
                 "Commode spacieuse à quatre tiroirs avec poignées en laiton.", R.drawable.ic_storage));
 
+        reloadOnlineCatalog(context);
+
         // ----- Palettes de couleurs fictives -----
         Palette earth = new Palette(context.getString(R.string.palette_earth));
         earth.getColors().add(new ColorOption(context.getString(R.string.color_sand), context.getColor(R.color.c_sand)));
@@ -90,6 +92,12 @@ public class DataStore {
         orient.getColors().add(new ColorOption(context.getString(R.string.color_majorelle), context.getColor(R.color.c_majorelle)));
         orient.getColors().add(new ColorOption(context.getString(R.string.color_ivory), context.getColor(R.color.c_ivory)));
         palettes.add(orient);
+    }
+
+    public static void reloadOnlineCatalog(Context context) {
+        for (Furniture furniture : OnlineCatalog.cachedProducts(context)) {
+            if (getFurniture(furniture.getId()) == null) catalog.add(furniture);
+        }
     }
 
     public static Furniture getFurniture(int id) {

@@ -15,6 +15,8 @@ import android.text.TextWatcher;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Spinner;
@@ -27,12 +29,15 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import com.emsi.decomind.adapter.FurnitureAdapter;
 import com.emsi.decomind.data.DataStore;
 import com.emsi.decomind.data.DatabaseHelper;
+import com.emsi.decomind.data.OnlineCatalog;
 import com.emsi.decomind.model.Furniture;
 import com.emsi.decomind.model.Project;
 import com.emsi.decomind.model.Room;
 
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class FurnitureCatalogActivity extends DecoActivity {
 
@@ -46,6 +51,10 @@ public class FurnitureCatalogActivity extends DecoActivity {
     private Spinner spPrice;
     private TextView tvCount;
     private TextView tvRoom;
+    private TextView tvOnlineStatus;
+    private Button btnOnline;
+    private ProgressBar progressOnline;
+    private final ExecutorService catalogExecutor = Executors.newSingleThreadExecutor();
 
     // Récupère la quantité choisie dans FurnitureDetailActivity
     private final ActivityResultLauncher<Intent> detailLauncher = registerForActivityResult(
@@ -90,6 +99,10 @@ public class FurnitureCatalogActivity extends DecoActivity {
         spPrice = findViewById(R.id.sp_price);
         tvCount = findViewById(R.id.tv_count);
         ListView listFurniture = findViewById(R.id.list_furniture);
+        tvOnlineStatus = findViewById(R.id.tv_online_status);
+        btnOnline = findViewById(R.id.btn_online);
+        progressOnline = findViewById(R.id.progress_online);
+        btnOnline.setOnClickListener(v -> loadOnlineCatalog());
 
         adapter = new FurnitureAdapter(this, shown);
         listFurniture.setAdapter(adapter);
@@ -146,6 +159,34 @@ public class FurnitureCatalogActivity extends DecoActivity {
         applyFilters();
     }
 
+    private void loadOnlineCatalog() {
+        btnOnline.setEnabled(false);
+        progressOnline.setVisibility(View.VISIBLE);
+        tvOnlineStatus.setText(R.string.online_loading);
+        final android.content.Context context = getApplicationContext();
+        catalogExecutor.execute(() -> {
+            try {
+                int count = OnlineCatalog.download(context);
+                runOnUiThread(() -> {
+                    DataStore.reloadOnlineCatalog(context);
+                    if (isFinishing() || isDestroyed()) return;
+                    progressOnline.setVisibility(View.GONE);
+                    btnOnline.setEnabled(true);
+                    tvOnlineStatus.setText(getString(R.string.online_success, count));
+                    applyFilters();
+                });
+            } catch (java.io.IOException | org.json.JSONException e) {
+                android.util.Log.w("DecoMind-Catalog", "Chargement REST impossible", e);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    progressOnline.setVisibility(View.GONE);
+                    btnOnline.setEnabled(true);
+                    tvOnlineStatus.setText(R.string.online_error);
+                });
+            }
+        });
+    }
+
     private void updateRoomInfo() {
         tvRoom.setText(getString(R.string.catalog_room_info, room.getName(), room.getItemsCount()));
     }
@@ -181,6 +222,7 @@ public class FurnitureCatalogActivity extends DecoActivity {
 
     @Override
     protected void onDestroy() {
+        catalogExecutor.shutdownNow();
         if (databaseHelper != null) {
             databaseHelper.close();
         }
